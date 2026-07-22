@@ -1,12 +1,22 @@
 import React from 'react';
 import { ORDER_STAGES } from '../mock/mockData';
-import { RefreshCw, AlertTriangle } from 'lucide-react';
+import { RefreshCw, AlertTriangle, Navigation, WifiOff } from 'lucide-react';
 
-export function DevController({ currentStatus, onStatusChange, onSimulateError, onReload }) {
+export function DevController({
+  currentStatus,
+  onStatusChange,
+  onSimulateError,
+  onReload,
+  isSimulatingStream,
+  onToggleStream,
+  isReconnecting,
+  onToggleReconnecting
+}) {
   return (
     <div className="dev-controls">
-      <div className="dev-title">🛠️ Step 1 Dev Controls</div>
+      <div className="dev-title">🛠️ Dev Controls (Steps 1–7)</div>
       
+      {/* Stage Selectors */}
       <div className="dev-buttons">
         {ORDER_STAGES.map((stage) => (
           <button
@@ -19,7 +29,26 @@ export function DevController({ currentStatus, onStatusChange, onSimulateError, 
         ))}
       </div>
 
+      {/* Live Stream & Socket Reconnect Controls */}
       <div className="dev-buttons" style={{ marginTop: '4px' }}>
+        <button
+          className={`dev-btn ${isSimulatingStream ? 'active' : ''}`}
+          onClick={onToggleStream}
+        >
+          <Navigation size={12} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
+          {isSimulatingStream ? 'Stop Rider GPS Stream' : 'Simulate Rider GPS Stream'}
+        </button>
+
+        <button
+          className={`dev-btn ${isReconnecting ? 'active' : ''}`}
+          onClick={onToggleReconnecting}
+        >
+          <WifiOff size={12} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
+          {isReconnecting ? 'Simulate Connected' : 'Simulate Socket Reconnect'}
+        </button>
+      </div>
+
+      <div className="dev-buttons" style={{ marginTop: '2px' }}>
         <button className="dev-btn" onClick={onReload}>
           <RefreshCw size={12} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
           Refetch REST
